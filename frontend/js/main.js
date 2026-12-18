@@ -45,7 +45,24 @@
 
   /* ---------- 3. Revelar ao rolar ---------- */
   var revealEls = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && !reduceMotion) {
+  var hasGsap = !!(window.gsap && window.ScrollTrigger) && !reduceMotion;
+
+  if (hasGsap) {
+    // Com GSAP + ScrollTrigger: entrada escalonada e paralaxe leve no hero.
+    gsap.registerPlugin(ScrollTrigger);
+    root.classList.add("gsap");
+    revealEls.forEach(function (node) {
+      var delay = (parseFloat(getComputedStyle(node).getPropertyValue("--i")) || 0) * 0.08;
+      gsap.fromTo(node,
+        { autoAlpha: 0, y: 28 },
+        { autoAlpha: 1, y: 0, duration: 0.8, delay: delay, ease: "power3.out",
+          scrollTrigger: { trigger: node, start: "top 90%", once: true } });
+    });
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+      gsap.to(".stage", { yPercent: -7, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    }
+  } else if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {

@@ -14,7 +14,7 @@ Marque `[x]` ao concluir. Cada etapa concluída = commit + push (+ tag quando fe
 
 ## Fase 1 — Front-end (Claude constrói)
 - [x] Estrutura de pastas e tokens de design (cores, espaçamento)
-- [ ] Fontes Geist e Geist Mono self-hosted (arquivos em `frontend/fonts/`; hoje usa fallback do sistema)
+- [x] Fontes Geist e Geist Mono self-hosted (`frontend/fonts/`)
 - [x] Tema escuro/claro com botão sol/lua
 - [x] Header e rodapé
 - [x] Hero com mockup de celular
@@ -24,7 +24,8 @@ Marque `[x]` ao concluir. Cada etapa concluída = commit + push (+ tag quando fe
 - [x] Garantia, FAQ e CTA final
 - [ ] Páginas legais (termos, privacidade, reembolso; os links do rodapé ainda apontam para `#`)
 - [x] Animações com CSS/JS puro e `prefers-reduced-motion`
-- [ ] Animações avançadas com GSAP + ScrollTrigger (arquivos locais em `frontend/vendor/`)
+- [x] Animações avançadas com GSAP + ScrollTrigger (arquivos locais em `frontend/vendor/`)
+- [ ] Conferir a animação do GSAP com "reduzir movimento" desligado no seu navegador
 - [ ] Revisão de acessibilidade e desempenho (Lighthouse)
 
 ## Fase 2 — Python e ambiente (você constrói)

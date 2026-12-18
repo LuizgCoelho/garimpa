@@ -28,11 +28,11 @@ Registro vivo. Só o que ajuda na continuidade; sem conversas inteiras.
 - **2026-12-17** Criados repositório Git local, `CLAUDE.md`, `specs/site.md`, `specs/design.md`, `memoria.md`, `README.md` e `CHECKLIST.md`. Nenhum código do site ainda.
 
 - **2026-12-17** (`v0.2.0`) Front-end da landing em `frontend/` (HTML/CSS/JS estáticos): 12 seções, tema sol/lua com `localStorage`, mockup de celular, preview do dashboard, preço com seletor de grupos (R$ 30 + R$ 10 por extra), FAQ, menu móvel e CTA fixo no celular. Testado em 1280 px e 375 px, nos dois temas.
-- **2026-12-17** Animações da v0.2.0 em CSS + JS puro. GSAP continua na stack, mas só entra quando o arquivo local for baixado (ver Pendências).
+- **2026-12-17** (`v0.2.1`) Baixados do npm, com autorização do Luiz: Geist 1.10.0 e Geist Mono (variáveis, licença OFL) em `frontend/fonts/`; GSAP 3.15.1 e ScrollTrigger em `frontend/vendor/` (licença "Standard no charge" do GSAP, não MIT). GSAP controla a entrada das seções e a paralaxe do hero; sem GSAP ou com "reduzir movimento", cai no CSS/IO.
 
 ## Problemas encontrados
 - Brilho decorativo do hero causava rolagem horizontal no celular: `.hero` sem `position: relative`. Corrigido.
-- Fontes Geist ainda não estão no projeto; o site usa a fonte do sistema como fallback (visual diferente do planejado).
+- O navegador de teste tem "reduzir movimento" ligado; o caminho animado do GSAP só foi checado de forma parcial (classe aplicada, sem erros de console). Falta conferir a olho.
 - `gh auth login` não funciona para o Luiz (causa ainda não identificada).
 - Firecrawl sem autorização; referências lidas pelo navegador embutido.
 - Não havia print do site de referência; a análise veio das páginas ao vivo.
@@ -42,7 +42,7 @@ Registro vivo. Só o que ajuda na continuidade; sem conversas inteiras.
 - **2026-12-17** Push sem `gh`: repositório vazio criado no github.com (https://github.com/LuizgCoelho/garimpa), conectado por `git remote add origin`; `v0.1.0` enviada.
 
 ## Pendências
-- Baixar Geist/Geist Mono (OFL) e GSAP + ScrollTrigger para uso local; precisa da autorização do Luiz.
+- Ver a animação do GSAP com "reduzir movimento" desligado e ajustar se algo ficar estranho.
 - Páginas legais e textos (links do rodapé apontam para `#`).
 - Botão "Garantir meu acesso" está inerte até existir o pagamento (Fase 4).
 - Itens da seção 16 de `specs/site.md` (gateway, APIs de afiliados, limites, textos legais, domínio, logo).
