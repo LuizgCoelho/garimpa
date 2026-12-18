@@ -29,7 +29,7 @@ Marque `[x]` ao concluir. Cada etapa concluída = commit + push (+ tag quando fe
 - [ ] Revisão de acessibilidade e desempenho (Lighthouse)
 
 ## Fase 2 — Python e ambiente (você constrói)
-- [ ] Instalar Python 3.12+ e conferir `python --version`
+- [x] Instalar Python 3.12+ e conferir `python --version` (Python 3.14.11 já instalado)
 - [ ] Criar ambiente virtual (`venv`) e entender o porquê
 - [ ] Instalar Django com `pip` e gerar `requirements.txt`
 - [ ] Criar o projeto Django e rodar `runserver`
