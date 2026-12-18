@@ -51,7 +51,7 @@ Quem vive de afiliado sabe: encontrar oferta, gerar link, montar a mensagem e po
 Acompanhe a evolução em [`CHECKLIST.md`](CHECKLIST.md). Decisões e histórico em [`referencias/memoria.md`](referencias/memoria.md).
 
 - [x] Planejamento e documentação
-- [ ] Design system e landing page
+- [x] Design system e landing page (v0.2.0)
 - [ ] Backend Django: contas, grupos, assinatura
 - [ ] Bot de Telegram e coleta de ofertas
 - [ ] Painel de cliques e conversões
@@ -69,8 +69,18 @@ garimpa/
 ├── README.md
 ├── CHECKLIST.md        # evolução do projeto
 ├── CLAUDE.md
+├── frontend/           # landing page (HTML, CSS, JS)
 └── referencias/        # specs, design e memória do projeto
 ```
+
+## 👀 Ver a landing
+
+```bash
+cd frontend
+python -m http.server 8000
+```
+
+Abra http://127.0.0.1:8000.
 
 ## 🏷️ Versionamento
 

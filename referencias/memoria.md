@@ -27,7 +27,12 @@ Registro vivo. Só o que ajuda na continuidade; sem conversas inteiras.
 ## Alterações realizadas
 - **2026-12-17** Criados repositório Git local, `CLAUDE.md`, `specs/site.md`, `specs/design.md`, `memoria.md`, `README.md` e `CHECKLIST.md`. Nenhum código do site ainda.
 
+- **2026-12-17** (`v0.2.0`) Front-end da landing em `frontend/` (HTML/CSS/JS estáticos): 12 seções, tema sol/lua com `localStorage`, mockup de celular, preview do dashboard, preço com seletor de grupos (R$ 30 + R$ 10 por extra), FAQ, menu móvel e CTA fixo no celular. Testado em 1280 px e 375 px, nos dois temas.
+- **2026-12-17** Animações da v0.2.0 em CSS + JS puro. GSAP continua na stack, mas só entra quando o arquivo local for baixado (ver Pendências).
+
 ## Problemas encontrados
+- Brilho decorativo do hero causava rolagem horizontal no celular: `.hero` sem `position: relative`. Corrigido.
+- Fontes Geist ainda não estão no projeto; o site usa a fonte do sistema como fallback (visual diferente do planejado).
 - `gh auth login` não funciona para o Luiz (causa ainda não identificada).
 - Firecrawl sem autorização; referências lidas pelo navegador embutido.
 - Não havia print do site de referência; a análise veio das páginas ao vivo.
@@ -37,6 +42,9 @@ Registro vivo. Só o que ajuda na continuidade; sem conversas inteiras.
 - **2026-12-17** Push sem `gh`: repositório vazio criado no github.com (https://github.com/LuizgCoelho/garimpa), conectado por `git remote add origin`; `v0.1.0` enviada.
 
 ## Pendências
+- Baixar Geist/Geist Mono (OFL) e GSAP + ScrollTrigger para uso local; precisa da autorização do Luiz.
+- Páginas legais e textos (links do rodapé apontam para `#`).
+- Botão "Garantir meu acesso" está inerte até existir o pagamento (Fase 4).
 - Itens da seção 16 de `specs/site.md` (gateway, APIs de afiliados, limites, textos legais, domínio, logo).
 - Confirmar o nome "Garimpa" (disponibilidade de domínio e marca).
 

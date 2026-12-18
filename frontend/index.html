@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garimpa — Ofertas de afiliado no seu grupo do Telegram</title>
+  <meta name="description" content="O Garimpa publica ofertas do Mercado Livre, Amazon e Shopee no seu grupo do Telegram com o seu link de afiliado. Acompanhe cliques e conversões em um painel.">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Aplica o tema antes da primeira pintura (evita flash). Padrão: preferência do sistema; fallback escuro. -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem("garimpa-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Ícones (sprite SVG, traço 1.5) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5M9 13v1M15 13v1M2 13v2M22 13v2"/><circle cx="12" cy="4" r="1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0A2.67 2.67 0 0 0 20 9M10 20v-5h4v5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 21.5l5-11 3.2 6.2 2.3-3.7 3.5 8.5" fill="none" stroke="#04121c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="container header__in">
+    <a class="logo" href="#topo" aria-label="Garimpa, início">
+      <svg class="logo__mark" aria-hidden="true"><use href="#logo"/></svg>
+      Garimpa
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#painel">Painel</a>
+      <a href="#preco">Preço</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn theme-toggle" type="button" id="themeToggle" aria-label="Alternar para o tema claro">
+        <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn--primary btn--sm header__cta" href="#preco">Comece a vender agora</a>
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu">
+        <svg class="i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="i-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="Menu móvel">
+  <a href="#como-funciona">Como funciona</a>
+  <a href="#recursos">Recursos</a>
+  <a href="#painel">Painel</a>
+  <a href="#preco">Preço</a>
+  <a href="#faq">Perguntas</a>
+  <a class="btn btn--primary" href="#preco">Comece a vender agora</a>
+</nav>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <div class="container hero__grid">
+    <div>
+      <p class="eyebrow" data-reveal>Ofertas de afiliado no Telegram</p>
+      <h1 aria-label="Seu grupo de ofertas publicando no automático.">
+        <span class="w" aria-hidden="true" style="--i:0"><span>Seu</span></span>
+        <span class="w" aria-hidden="true" style="--i:1"><span>grupo</span></span>
+        <span class="w" aria-hidden="true" style="--i:2"><span>de</span></span>
+        <span class="w" aria-hidden="true" style="--i:3"><span>ofertas</span></span><br>
+        <span class="accent">
+          <span class="w" aria-hidden="true" style="--i:4"><span>publicando</span></span>
+          <span class="w" aria-hidden="true" style="--i:5"><span>no</span></span>
+          <span class="w" aria-hidden="true" style="--i:6"><span>automático.</span></span>
+        </span>
+      </h1>
+      <p class="hero__sub" data-reveal style="--i:3">
+        O Garimpa encontra ofertas do Mercado Livre, Amazon e Shopee e publica no seu grupo do Telegram com o <strong>seu</strong> link de afiliado. Você acompanha cliques e conversões em um painel.
+      </p>
+      <div class="hero__cta" data-reveal style="--i:4">
+        <a class="btn btn--primary" href="#preco">Comece a vender agora <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--secondary" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <ul class="hero__trust" data-reveal style="--i:5">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Acesso imediato após o pagamento</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Reembolso em até 7 dias</li>
+      </ul>
+    </div>
+
+    <div class="stage" data-reveal style="--i:2">
+      <div class="chip glass chip--a" aria-hidden="true"><i></i><div>Oferta publicada<small>no seu grupo</small></div></div>
+      <div class="phone" role="img" aria-label="Ilustração: celular mostrando ofertas publicadas por um bot em um grupo do Telegram">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="tg-head">
+            <div class="tg-avatar">G</div>
+            <div><strong>Grupo de ofertas</strong><span>bot ativo</span></div>
+          </div>
+          <div class="tg-feed">
+            <div class="tg-msg">
+              <div class="tg-img tg-img--a"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
+              <div class="tg-body"><b>Fone Bluetooth sem fio</b><div class="tg-price"><b>R$ 89,90</b><s>R$ 149,90</s></div><span class="tg-btn">Ver oferta</span></div>
+              <span class="tg-time">09:30</span>
+            </div>
+            <div class="tg-msg">
+              <div class="tg-img tg-img--b"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
+              <div class="tg-body"><b>Air fryer 4 litros</b><div class="tg-price"><b>R$ 279,00</b><s>R$ 399,00</s></div><span class="tg-btn">Ver oferta</span></div>
+              <span class="tg-time">12:00</span>
+            </div>
+            <div class="tg-msg">
+              <div class="tg-img tg-img--c"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
+              <div class="tg-body"><b>Smartwatch esportivo</b><div class="tg-price"><b>R$ 159,90</b><s>R$ 249,90</s></div><span class="tg-btn">Ver oferta</span></div>
+              <span class="tg-time">15:30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chip glass chip--b" aria-hidden="true"><i></i><div>Nova conversão<small>exemplo ilustrativo</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOJAS ============ -->
+<section class="stores" aria-labelledby="lojas-t">
+  <div class="container stores__in">
+    <p id="lojas-t" data-reveal>Ofertas das lojas que seu público já usa</p>
+    <ul data-reveal style="--i:1">
+      <li class="store-tag">Mercado Livre</li>
+      <li class="store-tag">Amazon</li>
+      <li class="store-tag">Shopee</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section class="section" id="como-funciona">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>Como funciona</p>
+      <h2 data-reveal style="--i:1">Do cadastro à primeira oferta, sem trabalho manual.</h2>
+      <p class="lead" data-reveal style="--i:2">Quatro passos para o seu grupo passar a receber ofertas com o seu link de afiliado.</p>
+    </div>
+    <ol class="steps">
+      <li class="card step" data-reveal style="--i:0">
+        <h3>Assine e entre</h3>
+        <p>Pague e tenha acesso imediato ao sistema. Se não gostar, peça reembolso em até 7 dias.</p>
+      </li>
+      <li class="card step" data-reveal style="--i:1">
+        <h3>Conecte seu grupo</h3>
+        <p>Adicione o bot do Garimpa ao seu grupo do Telegram e registre o grupo no painel.</p>
+      </li>
+      <li class="card step" data-reveal style="--i:2">
+        <h3>Informe seus códigos</h3>
+        <p>Cadastre seus dados de afiliado de cada loja para que os links levem o seu código.</p>
+      </li>
+      <li class="card step" data-reveal style="--i:3">
+        <h3>Acompanhe os resultados</h3>
+        <p>O bot publica as ofertas no grupo e você vê cliques e conversões no painel.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ RECURSOS ============ -->
+<section class="section section--alt" id="recursos">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>Recursos</p>
+      <h2 data-reveal style="--i:1">Tudo o que você faz na mão, feito por um bot.</h2>
+    </div>
+    <div class="features">
+      <article class="card" data-reveal style="--i:0">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-bot"/></svg></div>
+        <h3>Bot no seu grupo</h3>
+        <p>Publica as ofertas direto no grupo de Telegram em que você o adicionar.</p>
+      </article>
+      <article class="card" data-reveal style="--i:1">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-store"/></svg></div>
+        <h3>Três grandes lojas</h3>
+        <p>Mercado Livre, Amazon e Shopee reunidos em um só lugar.</p>
+      </article>
+      <article class="card" data-reveal style="--i:2">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-link"/></svg></div>
+        <h3>O seu link de afiliado</h3>
+        <p>Cada oferta sai com o seu código, para que as vendas contem para você.</p>
+      </article>
+      <article class="card" data-reveal style="--i:0">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-clock"/></svg></div>
+        <h3>Publicação agendada</h3>
+        <p>Defina quando as ofertas saem e mantenha o grupo ativo ao longo do dia.</p>
+      </article>
+      <article class="card" data-reveal style="--i:1">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-chart"/></svg></div>
+        <h3>Cliques e conversões</h3>
+        <p>Um painel mostra o que está funcionando para você decidir com dados.</p>
+      </article>
+      <article class="card" data-reveal style="--i:2">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3>Mais grupos quando quiser</h3>
+        <p>Comece com um grupo e adicione outros por R$ 10 a mais por mês cada.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAINEL ============ -->
+<section class="section" id="painel">
+  <div class="container dash-wrap">
+    <div>
+      <p class="eyebrow" data-reveal>Painel</p>
+      <h2 data-reveal style="--i:1">Veja o que gera clique e o que vira venda.</h2>
+      <p class="lead" data-reveal style="--i:2">Pare de postar no escuro. O painel reúne os cliques e as conversões das suas ofertas.</p>
+      <ul class="checklist" data-reveal style="--i:3">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Cliques por dia</strong> em cada grupo.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Conversões</strong> para saber quais ofertas funcionam.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Visão por grupo</strong>, se você tiver mais de um.</span></li>
+      </ul>
+    </div>
+
+    <div class="dash glass" data-reveal style="--i:2" role="img" aria-label="Ilustração do painel com cliques e conversões em sete dias. Dados fictícios.">
+      <div class="dash__bar">
+        <div class="dash__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="badge-demo">dados ilustrativos</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span>Cliques</span><strong data-count="1248">0</strong></div>
+        <div class="kpi"><span>Conversões</span><strong data-count="64">0</strong></div>
+        <div class="kpi"><span>Taxa</span><strong><span data-count="5.1" data-dec="1" style="display:inline;color:inherit;font-size:inherit">0</span>%</strong></div>
+      </div>
+      <div class="chart" id="chart" aria-hidden="true">
+        <div class="chart__col"><b style="--h:38%"></b></div>
+        <div class="chart__col"><b style="--h:52%"></b></div>
+        <div class="chart__col"><b style="--h:44%"></b></div>
+        <div class="chart__col"><b style="--h:68%"></b></div>
+        <div class="chart__col"><b style="--h:58%"></b></div>
+        <div class="chart__col"><b class="is-top" style="--h:92%"></b></div>
+        <div class="chart__col"><b style="--h:74%"></b></div>
+      </div>
+      <div class="chart-days" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+      <div class="legend"><span><i></i>Melhor dia</span><span><i></i>Demais dias</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRANSPARÊNCIA ============ -->
+<section class="section section--alt" id="seguranca">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow" data-reveal>Transparência</p>
+      <h2 data-reveal style="--i:1">Você no controle do seu grupo.</h2>
+      <p class="lead" data-reveal style="--i:2">Sem letras miúdas sobre o que o bot faz e onde ele atua.</p>
+    </div>
+    <div class="trust">
+      <article class="card" data-reveal style="--i:0">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3>Só nos seus grupos</h3>
+        <p>O bot atua apenas nos grupos em que você o adicionar.</p>
+      </article>
+      <article class="card" data-reveal style="--i:1">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-link"/></svg></div>
+        <h3>Seu código, suas vendas</h3>
+        <p>Os links usam o código de afiliado que você cadastrar.</p>
+      </article>
+      <article class="card" data-reveal style="--i:2">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Reembolso em 7 dias</h3>
+        <p>Experimente com tranquilidade e peça o dinheiro de volta se não servir.</p>
+      </article>
+      <article class="card" data-reveal style="--i:3">
+        <div class="icon-box"><svg aria-hidden="true"><use href="#i-bolt"/></svg></div>
+        <h3>Sem espera</h3>
+        <p>O acesso é liberado assim que o pagamento é confirmado.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREÇO ============ -->
+<section class="section" id="preco">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow" data-reveal>Plano</p>
+      <h2 data-reveal style="--i:1">Um preço simples. Pague só pelos grupos que usar.</h2>
+    </div>
+    <div class="pricing">
+      <div class="price-card glass" data-reveal>
+        <span class="price-card__tag">Plano Garimpa</span>
+        <div class="price" aria-live="polite">
+          <span class="price__cur">R$</span>
+          <span class="price__val" id="priceTotal">30</span>
+          <span class="price__per">/mês</span>
+        </div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>1 grupo de Telegram incluído</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mercado Livre, Amazon e Shopee</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Painel de cliques e conversões</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Acesso imediato após o pagamento</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Reembolso em até 7 dias</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#" id="buyBtn">Garantir meu acesso <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="fine">Reembolso em até 7 dias. Pagamento em breve.</p>
+      </div>
+
+      <div class="calc card" data-reveal style="--i:1">
+        <h3>Quantos grupos?</h3>
+        <p>O primeiro grupo já está incluído. Cada grupo extra custa R$ 10 por mês.</p>
+        <div class="stepper" role="group" aria-label="Quantidade de grupos">
+          <button type="button" id="gMinus" aria-label="Diminuir grupos">−</button>
+          <output id="gCount" for="gMinus gPlus">1</output>
+          <button type="button" id="gPlus" aria-label="Aumentar grupos">+</button>
+        </div>
+        <p class="calc__label" id="gLabel">1 grupo</p>
+        <div class="calc__break">
+          <div><span>Plano base (1 grupo)</span><span class="mono">R$ 30</span></div>
+          <div><span id="extraLabel">Grupos extras (0 × R$ 10)</span><span class="mono" id="extraVal">R$ 0</span></div>
+          <div class="total"><span>Total por mês</span><span class="mono" id="calcTotal">R$ 30</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GARANTIA ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="guarantee" data-reveal>
+      <div class="guarantee__num">7<small>dias</small></div>
+      <div>
+        <h2 style="font-size:var(--fs-h3)">Reembolso em até 7 dias.</h2>
+        <p>Assine, conecte seu grupo e teste. Se o Garimpa não for para você, peça o reembolso dentro de 7 dias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--alt" id="faq">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow" data-reveal>Perguntas frequentes</p>
+      <h2 data-reveal style="--i:1">Dúvidas comuns.</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details>
+        <summary>Quando recebo acesso?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="faq__a">Logo após a confirmação do pagamento.</p>
+      </details>
+      <details>
+        <summary>Como funciona o reembolso?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="faq__a">Você pode pedir o reembolso em até 7 dias. Os detalhes do procedimento estarão na página de reembolso.</p>
+      </details>
+      <details>
+        <summary>Quais lojas são compatíveis?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="faq__a">Mercado Livre, Amazon e Shopee.</p>
+      </details>
+      <details>
+        <summary>Os links usam o meu código de afiliado?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="faq__a">Sim. Você cadastra o seu código de cada loja e as ofertas saem com ele. Por isso é preciso ter cadastro nos programas de afiliados das lojas.</p>
+      </details>
+      <details>
+        <summary>Quantos grupos posso ter?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="faq__a">O plano de R$ 30 por mês inclui 1 grupo. Cada grupo extra custa R$ 10 por mês.</p>
+      </details>
+      <details>
+        <summary>Funciona no WhatsApp?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="faq__a">Não. O Garimpa funciona apenas com o Telegram.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta-final">
+  <div class="container">
+    <div class="cta-box" data-reveal>
+      <h2>Seu grupo vai postar sozinho. <span class="accent">Você vende.</span></h2>
+      <p>Assine, conecte o grupo e acompanhe os cliques no painel.</p>
+      <a class="btn btn--primary" href="#preco">Comece a vender agora <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="fine">Acesso imediato · Reembolso em até 7 dias</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__in">
+      <div>
+        <a class="logo" href="#topo"><svg class="logo__mark" aria-hidden="true"><use href="#logo"/></svg>Garimpa</a>
+        <p>Ofertas de afiliado no seu grupo do Telegram.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#preco">Preço</a>
+        <a href="#faq">Perguntas</a>
+        <a href="#">Termos</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Reembolso</a>
+      </nav>
+    </div>
+    <p class="footer__legal">© <span id="year">2026</span> Garimpa. Telegram é marca de seus respectivos proprietários. Mercado Livre, Amazon e Shopee são marcas de seus respectivos proprietários; o Garimpa não é afiliado a elas.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn btn--primary btn--block" href="#preco">Comece a vender agora</a>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

@@ -13,17 +13,19 @@ Marque `[x]` ao concluir. Cada etapa concluída = commit + push (+ tag quando fe
 - [x] Criar repositório público `garimpa` e fazer o primeiro push
 
 ## Fase 1 — Front-end (Claude constrói)
-- [ ] Estrutura de pastas e tokens de design (cores, fontes, espaçamento)
-- [ ] Tema escuro/claro com botão sol/lua
-- [ ] Header e rodapé
-- [ ] Hero com mockup de celular
-- [ ] Como funciona e recursos
-- [ ] Preview do dashboard
-- [ ] Preço com seletor de grupos
-- [ ] Garantia, FAQ e CTA final
-- [ ] Páginas legais
-- [ ] Animações (GSAP) e `prefers-reduced-motion`
-- [ ] Revisão de acessibilidade e desempenho
+- [x] Estrutura de pastas e tokens de design (cores, espaçamento)
+- [ ] Fontes Geist e Geist Mono self-hosted (arquivos em `frontend/fonts/`; hoje usa fallback do sistema)
+- [x] Tema escuro/claro com botão sol/lua
+- [x] Header e rodapé
+- [x] Hero com mockup de celular
+- [x] Como funciona e recursos
+- [x] Preview do dashboard
+- [x] Preço com seletor de grupos
+- [x] Garantia, FAQ e CTA final
+- [ ] Páginas legais (termos, privacidade, reembolso; os links do rodapé ainda apontam para `#`)
+- [x] Animações com CSS/JS puro e `prefers-reduced-motion`
+- [ ] Animações avançadas com GSAP + ScrollTrigger (arquivos locais em `frontend/vendor/`)
+- [ ] Revisão de acessibilidade e desempenho (Lighthouse)
 
 ## Fase 2 — Python e ambiente (você constrói)
 - [ ] Instalar Python 3.12+ e conferir `python --version`
