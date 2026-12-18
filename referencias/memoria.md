@@ -34,14 +34,12 @@ Registro vivo. Só o que ajuda na continuidade; sem conversas inteiras.
 
 ## Soluções aplicadas
 - Referências analisadas direto nas URLs e resumidas em `specs/design.md`.
-- Para o push sem `gh`: criar o repositório vazio no github.com e conectar por `git remote` (ver Próximos passos).
+- **2026-12-17** Push sem `gh`: repositório vazio criado no github.com (https://github.com/LuizgCoelho/garimpa), conectado por `git remote add origin`; `v0.1.0` enviada.
 
 ## Pendências
-- Autenticar no GitHub e criar o repositório público `garimpa`.
 - Itens da seção 16 de `specs/site.md` (gateway, APIs de afiliados, limites, textos legais, domínio, logo).
 - Confirmar o nome "Garimpa" (disponibilidade de domínio e marca).
 
 ## Próximos passos
-1. Resolver o acesso ao GitHub e fazer o primeiro push.
-2. Front-end: base do design system (tokens, tema, fontes) e landing.
-3. Backend (aprendizado): ambiente Python, venv, Django, PostgreSQL, primeiro app. Ver `CHECKLIST.md`.
+1. Front-end: base do design system (tokens, tema, fontes) e landing.
+2. Backend (aprendizado): ambiente Python, venv, Django, PostgreSQL, primeiro app. Ver `CHECKLIST.md`.

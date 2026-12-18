@@ -9,8 +9,8 @@ Marque `[x]` ao concluir. Cada etapa concluída = commit + push (+ tag quando fe
 - [x] Criar `referencias/` (CLAUDE, site, design, memória)
 - [x] Criar README e checklist
 - [x] Criar repositório Git local
-- [ ] Autenticar no GitHub
-- [ ] Criar repositório público `garimpa` e fazer o primeiro push
+- [x] Autenticar no GitHub
+- [x] Criar repositório público `garimpa` e fazer o primeiro push
 
 ## Fase 1 — Front-end (Claude constrói)
 - [ ] Estrutura de pastas e tokens de design (cores, fontes, espaçamento)
