@@ -32,8 +32,8 @@ Marque `[x]` ao concluir. Cada etapa concluída = commit + push (+ tag quando fe
 - [x] Instalar Python 3.12+ e conferir `python --version` (Python 3.14.11 já instalado)
 - [x] Criar ambiente virtual (`venv`) e entender o porquê
 - [x] Instalar Django com `pip` e gerar `requirements.txt` (Django 6.1.4)
-- [ ] Criar o projeto Django e rodar `runserver`
-- [ ] Entender a estrutura: `manage.py`, `settings.py`, `urls.py`
+- [x] Criar o projeto Django e rodar `runserver`
+- [x] Entender a estrutura: `manage.py`, `settings.py`, `urls.py`
 - [ ] Criar o primeiro app e a primeira view
 - [ ] Servir o front-end pelos templates Django
 
