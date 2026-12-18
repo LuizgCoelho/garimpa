@@ -34,8 +34,9 @@ Marque `[x]` ao concluir. Cada etapa concluída = commit + push (+ tag quando fe
 - [x] Instalar Django com `pip` e gerar `requirements.txt` (Django 6.1.4)
 - [x] Criar o projeto Django e rodar `runserver`
 - [x] Entender a estrutura: `manage.py`, `settings.py`, `urls.py`
-- [ ] Criar o primeiro app e a primeira view
-- [ ] Servir o front-end pelos templates Django
+- [x] Criar o primeiro app e a primeira view (app `paginas`, páginas `/` e `/sobre/`)
+- [ ] Servir o front-end pelos templates Django (aula 4)
+- [ ] Primeiros testes automáticos (`python manage.py test`)
 
 ## Fase 3 — Banco de dados
 - [ ] Instalar PostgreSQL e criar o banco

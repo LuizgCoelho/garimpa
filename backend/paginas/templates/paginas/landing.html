@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -6,7 +7,7 @@
   <title>Garimpa — Ofertas de afiliado no seu grupo do Telegram</title>
   <meta name="description" content="O Garimpa publica ofertas do Mercado Livre, Amazon e Shopee no seu grupo do Telegram com o seu link de afiliado. Acompanhe cliques e conversões em um painel.">
   <meta name="theme-color" content="#0b0f14">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{% static 'paginas/assets/favicon.svg' %}" type="image/svg+xml">
 
   <!-- Aplica o tema antes da primeira pintura (evita flash). Padrão: preferência do sistema; fallback escuro. -->
   <script>
@@ -20,8 +21,8 @@
       document.documentElement.classList.add("js");
     })();
   </script>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="{% static 'paginas/css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'paginas/css/styles.css' %}">
 </head>
 <body>
 
@@ -439,8 +440,8 @@
   <a class="btn btn--primary btn--block" href="#preco">Comece a vender agora</a>
 </div>
 
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="{% static 'paginas/vendor/gsap.min.js' %}" defer></script>
+<script src="{% static 'paginas/vendor/ScrollTrigger.min.js' %}" defer></script>
+<script src="{% static 'paginas/js/main.js' %}" defer></script>
 </body>
 </html>

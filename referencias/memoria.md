@@ -16,6 +16,7 @@ Registro vivo. Só o que ajuda na continuidade; sem conversas inteiras.
 - **2026-12-17** Stack: Django + PostgreSQL (Supabase só como hospedagem do Postgres, se for útil); front com templates Django, CSS/JS puros e GSAP. Motivo: Django é o foco de aprendizado e Postgres padrão é o próximo passo do Luiz.
 - **2026-12-17** Design: escuro como padrão, claro em areia/marfim, acento único azul Telegram, Geist/Geist Mono, Liquid Glass em poucos cards, botão sol/lua.
 - **2026-12-17** Divisão: Claude faz o front inteiro; Claude ensina o backend e o Luiz escreve.
+- **2026-12-18** Checkpoints das aulas: o Claude lê os arquivos direto da pasta do projeto, sem pedir que o Luiz cole código.
 - **2026-12-17** Versionamento: Conventional Commits, tags `v0.x.0`, push a cada etapa, checklist em `CHECKLIST.md`.
 
 ## Decisões rejeitadas
@@ -29,6 +30,9 @@ Registro vivo. Só o que ajuda na continuidade; sem conversas inteiras.
 
 - **2026-12-17** (`v0.2.0`) Front-end da landing em `frontend/` (HTML/CSS/JS estáticos): 12 seções, tema sol/lua com `localStorage`, mockup de celular, preview do dashboard, preço com seletor de grupos (R$ 30 + R$ 10 por extra), FAQ, menu móvel e CTA fixo no celular. Testado em 1280 px e 375 px, nos dois temas.
 - **2026-12-17** (`v0.2.1`) Baixados do npm, com autorização do Luiz: Geist 1.10.0 e Geist Mono (variáveis, licença OFL) em `frontend/fonts/`; GSAP 3.15.1 e ScrollTrigger em `frontend/vendor/` (licença "Standard no charge" do GSAP, não MIT). GSAP controla a entrada das seções e a paralaxe do hero; sem GSAP ou com "reduzir movimento", cai no CSS/IO.
+
+- **2026-12-18** Estrutura mudou: a pasta `frontend/` foi movida para dentro do app Django `paginas` (`templates/paginas/landing.html` e `static/paginas/{css,js,fonts,vendor,assets}`), com `git mv`. Motivo: servir a landing pelo Django, como previsto na stack. Backend criado pelo Luiz: projeto `config`, app `paginas`, páginas `/` e `/sobre/`.
+- **2026-12-18** Aulas 1 a 3 concluídas e conferidas; aula 4 (arquivos estáticos e primeiros testes) em andamento. Aulas ficam em `aulas/`.
 
 ## Problemas encontrados
 - Brilho decorativo do hero causava rolagem horizontal no celular: `.hero` sem `position: relative`. Corrigido.

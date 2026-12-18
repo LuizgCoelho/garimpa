@@ -69,15 +69,23 @@ garimpa/
 ├── README.md
 ├── CHECKLIST.md        # evolução do projeto
 ├── CLAUDE.md
-├── frontend/           # landing page (HTML, CSS, JS)
+├── aulas/              # passo a passo do backend
+├── backend/            # Django
+│   ├── config/         # configurações e rotas principais
+│   └── paginas/        # app das páginas públicas (landing)
+│       ├── templates/  # HTML (Django templates)
+│       └── static/     # CSS, JS, fontes
 └── referencias/        # specs, design e memória do projeto
 ```
 
-## 👀 Ver a landing
+## 👀 Rodar o projeto
 
-```bash
-cd frontend
-python -m http.server 8000
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python manage.py runserver
 ```
 
 Abra http://127.0.0.1:8000.
