@@ -1,0 +1,71 @@
+# Checklist do Garimpa
+
+Marque `[x]` ao concluir. Cada etapa concluída = commit + push (+ tag quando fechar uma fase).
+
+## Fase 0 — Planejamento (`v0.1.0`)
+- [x] Ler nota do projeto no vault
+- [x] Analisar referências de design
+- [x] Definir nome, escopo, preço e stack
+- [x] Criar `referencias/` (CLAUDE, site, design, memória)
+- [x] Criar README e checklist
+- [x] Criar repositório Git local
+- [ ] Autenticar no GitHub
+- [ ] Criar repositório público `garimpa` e fazer o primeiro push
+
+## Fase 1 — Front-end (Claude constrói)
+- [ ] Estrutura de pastas e tokens de design (cores, fontes, espaçamento)
+- [ ] Tema escuro/claro com botão sol/lua
+- [ ] Header e rodapé
+- [ ] Hero com mockup de celular
+- [ ] Como funciona e recursos
+- [ ] Preview do dashboard
+- [ ] Preço com seletor de grupos
+- [ ] Garantia, FAQ e CTA final
+- [ ] Páginas legais
+- [ ] Animações (GSAP) e `prefers-reduced-motion`
+- [ ] Revisão de acessibilidade e desempenho
+
+## Fase 2 — Python e ambiente (você constrói)
+- [ ] Instalar Python 3.12+ e conferir `python --version`
+- [ ] Criar ambiente virtual (`venv`) e entender o porquê
+- [ ] Instalar Django com `pip` e gerar `requirements.txt`
+- [ ] Criar o projeto Django e rodar `runserver`
+- [ ] Entender a estrutura: `manage.py`, `settings.py`, `urls.py`
+- [ ] Criar o primeiro app e a primeira view
+- [ ] Servir o front-end pelos templates Django
+
+## Fase 3 — Banco de dados
+- [ ] Instalar PostgreSQL e criar o banco
+- [ ] Conectar o Django ao Postgres
+- [ ] Criar models: usuário, grupo, oferta, clique
+- [ ] Rodar migrations e usar o Django Admin
+- [ ] Variáveis de ambiente (`.env`) fora do Git
+
+## Fase 4 — Contas e assinatura
+- [ ] Cadastro, login e logout
+- [ ] Área logada (`/painel`)
+- [ ] Gateway de pagamento (escolher e integrar)
+- [ ] Acesso imediato após pagamento (webhook)
+- [ ] Reembolso em até 7 dias
+- [ ] Grupos extras (R$ 10 cada)
+
+## Fase 5 — Bot de Telegram
+- [ ] Criar o bot no BotFather
+- [ ] Enviar a primeira mensagem para um grupo
+- [ ] Cadastrar grupo do usuário
+- [ ] Publicar uma oferta manual
+- [ ] Coletar ofertas (Mercado Livre, Amazon, Shopee)
+- [ ] Gerar link de afiliado do usuário
+- [ ] Agendar publicações
+
+## Fase 6 — Painel de cliques e conversões
+- [ ] Redirecionador de links com contagem de cliques
+- [ ] Registro de conversões
+- [ ] Dashboard com gráficos
+
+## Fase 7 — Lançamento
+- [ ] Testes
+- [ ] Segurança e LGPD
+- [ ] Hospedagem e domínio
+- [ ] Termos, privacidade e reembolso publicados
+- [ ] Publicar `v1.0.0`
